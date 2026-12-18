@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4ead8" />
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Italianno&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/invitation.css?v=48" />
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="progress" id="progress"></div>
+
+    <button class="sound" id="sound" type="button" aria-label="Sound off" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path class="wave" d="M16 9.2a4 4 0 0 1 0 5.6M18.2 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="slash" d="M5 5l14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="story" id="story">
+      <section class="scene hero" id="hero" data-snap>
+        <div class="sheet">
+        <div class="art-slot" id="heroArt"></div>
+        <div class="rays" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <div class="petals" id="petals" aria-hidden="true"></div>
+        <button class="tap" id="tap" type="button">Tap to open</button>
+        <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+        </div>
+      </section>
+
+      <section class="scene title-scene" data-snap>
+        <div class="sheet">
+        <div class="hang l1" aria-hidden="true"></div>
+        <div class="hang l2" aria-hidden="true"></div>
+        <div class="hang r1" aria-hidden="true"></div>
+        <div class="hang r2" aria-hidden="true"></div>
+        <div class="title-copy">
+          <p class="kicker">The Wedding of</p>
+          <div class="ornament slim"><i></i></div>
+          <h1 class="names" id="titleNames"></h1>
+        </div>
+        <div class="art-slot title-art" id="titleArt"></div>
+        </div>
+      </section>
+
+      <section class="scene letter" data-snap>
+        <div class="sheet">
+        <div class="letter-inner">
+          <div class="ganesha" id="ganesha" aria-hidden="true"></div>
+          <p class="parents" id="brideParents"></p>
+          <p class="home" id="brideHome"></p>
+          <p class="solicit">Cordially solicit your gracious presence on the auspicious occasion of the wedding of our daughter</p>
+          <p class="grand" id="grand"></p>
+          <div class="ornament"><i></i></div>
+          <p class="big bride" id="brideName"></p>
+          <p class="with">with</p>
+          <p class="big groom" id="groomName"></p>
+          <div class="ornament"><i></i></div>
+          <p class="parents" id="groomLine"></p>
+          <p class="home" id="groomHome"></p>
+        </div>
+        </div>
+      </section>
+
+      <section class="scene events" data-snap>
+        <div class="sheet">
+        <div class="scene-head">
+          <svg class="sprig left" viewBox="0 0 120 70" aria-hidden="true"></svg>
+          <h2>Wedding Celebrations</h2>
+          <svg class="sprig right" viewBox="0 0 120 70" aria-hidden="true"></svg>
+        </div>
+        <div class="timeline" id="timeline"></div>
+        <div class="lamp-footer" id="lampFooter" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="scene save" data-snap>
+        <div class="sheet">
+        <div class="save-ornament" id="saveOrnament" aria-hidden="true"></div>
+        <p class="kicker save-kicker">Save the Date</p>
+        <div class="ornament slim"><i></i></div>
+        <p class="date-num" id="dateNum"></p>
+        <p class="date-month" id="dateMonth"></p>
+        <p class="date-line" id="dateLine"></p>
+        <p class="count-label" id="countLabel"></p>
+        <div class="count" id="count">
+          <div class="unit"><b id="dd">00</b><span>Days</span></div>
+          <div class="unit"><b id="hh">00</b><span>Hours</span></div>
+          <div class="unit"><b id="mm">00</b><span>Minutes</span></div>
+          <div class="unit"><b id="ss">00</b><span>Seconds</span></div>
+        </div>
+        <div class="kalash" id="kalash" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="scene thanks" data-snap>
+        <div class="sheet">
+        <div class="thanks-garland" id="garland" aria-hidden="true"></div>
+        <h2 class="thanks-title">Thank You</h2>
+        <div class="ornament"><i></i></div>
+        <p class="thanks-copy" id="thanksCopy"></p>
+        <p class="sharing">Sharing the happiness :</p>
+        <p class="thanks-names" id="thanksNames"></p>
+        <div class="thanks-still" id="thanksStill" aria-hidden="true"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="dots" id="dots" aria-label="Invitation sections"></nav>
+    <svg class="grain" aria-hidden="true">
+      <filter id="paperGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.55 0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paperGrain)"/>
+    </svg>
+  </div>
+
+  <script src="js/config.js?v=2"></script>
+  <script src="js/invitation.js?v=37"></script>
+</body>
+</html>

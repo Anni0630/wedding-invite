@@ -4,41 +4,51 @@
    Times use India Standard Time (+05:30).
    ============================================================ */
 const INVITE = {
-  bride: "Parvathi",
-  groom: "Surya",
+  bride: "Ankitha",
+  groom: "Subramanya",
 
-  brideParents: "Mrs. Lakshmi Menon and Mr. Raghavan Menon",
-  brideHome: "Sreelakshmi, Vaikom, Kottayam",
-  grandparents: "Grand D/o. Smt. Devaki Amma & Sri. Narayanan Nair",
+  brideParents: "Smt. K. P. Veena & Sri Narayana",
+  brideHome: "",
+  grandparents: "",
+  solicit:
+    "We cordially invite your esteemed gracious presence, with family and friends, on the auspicious occasion of the wedding ceremony of our younger daughter",
 
-  groomParents: "Mrs. Radha Krishnan and Mr. Krishnan Nair",
-  groomHome: "Sreevalsam, Temple Road, Ettumanoor, Kottayam",
+  groomParents: "Smt. P. Manorama & Sri R. Kantharaj",
+  groomHome: "",
 
-  // Countdown and the big date lock to this moment.
-  ceremonyStart: "2027-04-18T11:00:00+05:30",
-  ceremonyEnd: "2027-04-18T13:00:00+05:30",
-  dateLine: "Sunday  |  11:00 AM – 1:00 PM",
-  countdownLabel: "Thalikettu in",
+  venueName: "Sri Venkatadri Kalyana Mantapa",
+  venueAddress: "BSK 3rd Stage, Bengaluru - 560 085",
+  mapsQuery: "Sri Venkatadri Kalyana Mantapa, BSK 3rd Stage, Bengaluru 560 085",
+
+  // Countdown and the big date lock to the muhurtham.
+  ceremonyStart: "2027-01-24T09:45:00+05:30",
+  ceremonyEnd: "2027-01-24T10:00:00+05:30",
+  dateLine: "Sunday  |  9:45 AM – 10:00 AM",
+  countdownLabel: "Muhurtham in",
 
   thankYou:
     "Thank you for being part of our special celebration and making our beginning even more beautiful.",
 
   events: [
     {
-      name: "Wedding",
-      when: "18 April 2027  ·  11:00 AM",
-      place: "Parvathi Kalyana Mandapam, Temple Road, Vaikom, Kottayam, Kerala",
-      start: "2027-04-18T11:00:00+05:30",
-      end: "2027-04-18T13:00:00+05:30",
-      icon: "leaf",
+      name: "Reception",
+      date: "Saturday, 23rd January 2027",
+      time: "7:00 PM onwards",
+      when: "23 January 2027  ·  7:00 PM onwards",
+      place: "Sri Venkatadri Kalyana Mantapa, BSK 3rd Stage, Bengaluru 560 085",
+      start: "2027-01-23T19:00:00+05:30",
+      end: "2027-01-23T19:00:00+05:30",
+      icon: "lamp",
     },
     {
-      name: "Reception",
-      when: "20 April 2027  ·  6:00 PM",
-      place: "Lakeside Convention Centre, Kumarakom, Kottayam, Kerala",
-      start: "2027-04-20T18:00:00+05:30",
-      end: "2027-04-20T21:00:00+05:30",
-      icon: "lamp",
+      name: "Muhurtham",
+      date: "Sunday, 24th January 2027",
+      time: "9:45 AM to 10:00 AM",
+      when: "24 January 2027  ·  9:45 – 10:00 AM",
+      place: "Sri Venkatadri Kalyana Mantapa, BSK 3rd Stage, Bengaluru 560 085",
+      start: "2027-01-24T09:45:00+05:30",
+      end: "2027-01-24T10:00:00+05:30",
+      icon: "thaali",
     },
   ],
 };

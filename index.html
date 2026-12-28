@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Italianno&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/invitation.css?v=48" />
+  <link rel="stylesheet" href="css/invitation.css?v=65" />
 </head>
 <body>
   <div class="stage" id="stage">
@@ -57,7 +57,7 @@
           <div class="ganesha" id="ganesha" aria-hidden="true"></div>
           <p class="parents" id="brideParents"></p>
           <p class="home" id="brideHome"></p>
-          <p class="solicit">Cordially solicit your gracious presence on the auspicious occasion of the wedding of our daughter</p>
+          <p class="solicit" id="solicit">We cordially invite your esteemed gracious presence, with family and friends, on the auspicious occasion of the wedding ceremony of our younger daughter</p>
           <p class="grand" id="grand"></p>
           <div class="ornament"><i></i></div>
           <p class="big bride" id="brideName"></p>
@@ -66,25 +66,31 @@
           <div class="ornament"><i></i></div>
           <p class="parents" id="groomLine"></p>
           <p class="home" id="groomHome"></p>
+          <div class="letter-when">
+            <div class="letter-divider" aria-hidden="true"><i></i></div>
+            <div class="letter-split">
+              <div class="letter-event">
+                <p class="letter-label">Reception</p>
+                <p class="letter-date" id="receptionDate"></p>
+                <p class="letter-time" id="receptionTime"></p>
+              </div>
+              <div class="letter-vrule" aria-hidden="true"></div>
+              <div class="letter-event">
+                <p class="letter-label">Muhurtham</p>
+                <p class="letter-date" id="muhurthamDate"></p>
+                <p class="letter-time" id="muhurthamTime"></p>
+              </div>
+            </div>
+            <p class="letter-venue-label">Venue</p>
+            <p class="letter-venue" id="letterVenue"></p>
+            <p class="letter-address" id="letterAddress"></p>
+          </div>
         </div>
-        </div>
-      </section>
-
-      <section class="scene events" data-snap>
-        <div class="sheet">
-        <div class="scene-head">
-          <svg class="sprig left" viewBox="0 0 120 70" aria-hidden="true"></svg>
-          <h2>Wedding Celebrations</h2>
-          <svg class="sprig right" viewBox="0 0 120 70" aria-hidden="true"></svg>
-        </div>
-        <div class="timeline" id="timeline"></div>
-        <div class="lamp-footer" id="lampFooter" aria-hidden="true"></div>
         </div>
       </section>
 
       <section class="scene save" data-snap>
         <div class="sheet">
-        <div class="save-ornament" id="saveOrnament" aria-hidden="true"></div>
         <p class="kicker save-kicker">Save the Date</p>
         <div class="ornament slim"><i></i></div>
         <p class="date-num" id="dateNum"></p>
@@ -97,19 +103,6 @@
           <div class="unit"><b id="mm">00</b><span>Minutes</span></div>
           <div class="unit"><b id="ss">00</b><span>Seconds</span></div>
         </div>
-        <div class="kalash" id="kalash" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <section class="scene thanks" data-snap>
-        <div class="sheet">
-        <div class="thanks-garland" id="garland" aria-hidden="true"></div>
-        <h2 class="thanks-title">Thank You</h2>
-        <div class="ornament"><i></i></div>
-        <p class="thanks-copy" id="thanksCopy"></p>
-        <p class="sharing">Sharing the happiness :</p>
-        <p class="thanks-names" id="thanksNames"></p>
-        <div class="thanks-still" id="thanksStill" aria-hidden="true"></div>
         </div>
       </section>
     </div>
@@ -124,7 +117,7 @@
     </svg>
   </div>
 
-  <script src="js/config.js?v=2"></script>
-  <script src="js/invitation.js?v=37"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/invitation.js?v=49"></script>
 </body>
 </html>

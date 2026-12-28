@@ -93,19 +93,36 @@
   function fillCopy() {
     const start = parts(INVITE.ceremonyStart);
     text("brideParents", INVITE.brideParents);
-    text("brideHome", INVITE.brideHome);
-    document.getElementById("grand").innerHTML =
-      "(" + INVITE.grandparents.replace(" & ", " &<br>") + ")";
+    setOptional("brideHome", INVITE.brideHome);
+    const grand = document.getElementById("grand");
+    if (INVITE.grandparents) {
+      grand.hidden = false;
+      grand.innerHTML = "(" + INVITE.grandparents.replace(" & ", " &<br>") + ")";
+    } else if (grand) {
+      grand.hidden = true;
+      grand.textContent = "";
+    }
+    if (INVITE.solicit) text("solicit", INVITE.solicit);
     text("brideName", INVITE.bride);
     text("groomName", INVITE.groom);
-    text("groomLine", "S/o " + INVITE.groomParents);
-    text("groomHome", INVITE.groomHome);
+    text("groomLine", "Son of " + INVITE.groomParents);
+    setOptional("groomHome", INVITE.groomHome);
+    const reception = INVITE.events.find((ev) => ev.name === "Reception") || INVITE.events[0];
+    const muhurtham = INVITE.events.find((ev) => ev.name === "Muhurtham") || INVITE.events[1];
+    if (reception) {
+      text("receptionDate", reception.date || reception.when);
+      text("receptionTime", reception.time || "");
+    }
+    if (muhurtham) {
+      text("muhurthamDate", muhurtham.date || muhurtham.when);
+      text("muhurthamTime", muhurtham.time || "");
+    }
+    text("letterVenue", INVITE.venueName || "");
+    text("letterAddress", INVITE.venueAddress || "");
     text("dateNum", String(start.d));
     text("dateMonth", monthName(start.mo) + " " + start.y);
     text("dateLine", INVITE.dateLine || dateSubtitle());
     text("countLabel", INVITE.countdownLabel);
-    text("thanksCopy", INVITE.thankYou);
-    text("thanksNames", INVITE.bride + "  &  " + INVITE.groom);
     fillNames(document.getElementById("titleNames"));
   }
 
@@ -124,6 +141,13 @@
   function text(id, value) {
     const el = document.getElementById(id);
     if (el) el.textContent = value;
+  }
+
+  function setOptional(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = value || "";
+    el.hidden = !value;
   }
 
   function parts(iso) {
@@ -198,7 +222,7 @@
 
   function buildDots() {
     const nav = document.getElementById("dots");
-    const labels = ["Opening", "The wedding", "Invitation", "Celebrations", "Save the date", "Thank you"];
+    const labels = ["Opening", "The wedding", "Invitation", "Save the date"];
     scenes.forEach((_, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -351,7 +375,7 @@
   }
 
   function openGoogle() {
-    const wedding = INVITE.events.find((ev) => ev.name === "Wedding") || INVITE.events[0];
+    const wedding = INVITE.events.find((ev) => ev.name === "Wedding" || ev.name === "Muhurtham") || INVITE.events[0];
     const details = INVITE.events.map((ev) => ev.name + ": " + ev.when + " — " + ev.place).join("\n");
     const url = "https://calendar.google.com/calendar/render?action=TEMPLATE"
       + "&text=" + encodeURIComponent(INVITE.bride + " & " + INVITE.groom + " — Wedding")
@@ -369,6 +393,10 @@
     return String(value).replace(/\\/g, "\\\\").replace(/[,;]/g, "\\$&").replace(/\n/g, "\\n");
   }
 
+  function goldWreath() {
+    return '<img class="hero-wreath" src="assets/wreath.png?v=5" alt="" aria-hidden="true">';
+  }
+
   function paintedHands() {
     return '<img class="hand hand-ghost hand-shiva" src="assets/shiva-hand.png?v=14" alt="" aria-hidden="true">' +
       '<img class="hand hand-ghost hand-parvati" src="assets/parvati-hand.png?v=14" alt="" aria-hidden="true">' +
@@ -379,7 +407,8 @@
   function mountArt() {
     document.getElementById("heroArt").innerHTML =
       '<div class="painted">' +
-      '<img class="plate" src="assets/scene-plate.jpg?v=12" alt="">' +
+      '<img class="plate" src="assets/scene-plate.jpg?v=14" alt="">' +
+      goldWreath() +
       paintedHands() +
       "</div>";
     document.getElementById("titleArt").innerHTML = "";
@@ -401,15 +430,9 @@
     const sprig = '<path d="M8 52C30 50 52 32 78 16" fill="none" stroke="#6d8f62" stroke-width="1.2"/><ellipse cx="26" cy="44" rx="7" ry="14" fill="#7eae78" transform="rotate(-40 26 44)"/><ellipse cx="44" cy="32" rx="6" ry="12" fill="#5d9460" transform="rotate(-16 44 32)"/><ellipse cx="60" cy="22" rx="5" ry="10" fill="#a3d09a" transform="rotate(14 60 22)"/><circle cx="82" cy="14" r="5" fill="#f3c6d4"/><circle cx="94" cy="20" r="3.6" fill="#f6e2a8"/><circle cx="86" cy="26" r="2.6" fill="#fff"/>';
     document.querySelectorAll(".sprig").forEach((el) => { el.innerHTML = sprig; });
 
-    document.getElementById("lampFooter").innerHTML = '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="70" cy="78" rx="22" ry="6" fill="#e6c36e"/><path d="M54 78 62 40h16l8 38z" fill="#f6e3ad" stroke="#a07838" stroke-width="0.8"/><rect x="67" y="24" width="6" height="16" fill="#e6c36e"/><ellipse cx="70" cy="20" rx="9" ry="10" fill="#f8edd0"/><path d="M70 4c4 6 4 10 0 14-4-4-4-8 0-14z" fill="#f0a13a"/><circle cx="28" cy="82" r="4" fill="#f3c6d4"/><circle cx="40" cy="86" r="3" fill="#fff"/><circle cx="108" cy="84" r="4" fill="#f6e2a8"/><circle cx="120" cy="80" r="3.5" fill="#f3c6d4"/><path d="M18 88c16-10 28 2 52-6" fill="none" stroke="#6d8f62" stroke-width="1"/></svg>';
+    const lampFooter = document.getElementById("lampFooter");
+    if (lampFooter) lampFooter.innerHTML = '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="70" cy="78" rx="22" ry="6" fill="#e6c36e"/><path d="M54 78 62 40h16l8 38z" fill="#f6e3ad" stroke="#a07838" stroke-width="0.8"/><rect x="67" y="24" width="6" height="16" fill="#e6c36e"/><ellipse cx="70" cy="20" rx="9" ry="10" fill="#f8edd0"/><path d="M70 4c4 6 4 10 0 14-4-4-4-8 0-14z" fill="#f0a13a"/><circle cx="28" cy="82" r="4" fill="#f3c6d4"/><circle cx="40" cy="86" r="3" fill="#fff"/><circle cx="108" cy="84" r="4" fill="#f6e2a8"/><circle cx="120" cy="80" r="3.5" fill="#f3c6d4"/><path d="M18 88c16-10 28 2 52-6" fill="none" stroke="#6d8f62" stroke-width="1"/></svg>';
 
-    document.getElementById("saveOrnament").innerHTML = '<img src="assets/temple-arch.png?v=8" alt="">';
-
-    document.getElementById("kalash").innerHTML = '<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M70 70c8-18 52-18 60 0" fill="none" stroke="#6d8f62" stroke-width="1.3"/><ellipse cx="78" cy="62" rx="6" ry="10" fill="#f3b7c8" transform="rotate(-20 78 62)"/><ellipse cx="100" cy="56" rx="6" ry="12" fill="#f7d0dc"/><ellipse cx="122" cy="62" rx="6" ry="10" fill="#e7a3b8" transform="rotate(20 122 62)"/><ellipse cx="100" cy="66" rx="5" ry="5" fill="#f0d48a"/><path d="M86 72h28l6 14H80z" fill="#e6c36e"/><ellipse cx="100" cy="86" rx="22" ry="5" fill="#d4a84a"/><ellipse cx="100" cy="72" rx="14" ry="3.5" fill="#f6e7b8"/><circle cx="46" cy="78" r="3" fill="#fff"/><circle cx="154" cy="76" r="3.2" fill="#fff"/><circle cx="38" cy="74" r="2" fill="#f3c6d4"/></svg>';
-
-    document.getElementById("garland").innerHTML = '<svg viewBox="0 0 360 86" aria-hidden="true"><path d="M30 10h300" stroke="#c4a05a" stroke-width="1.2"/><g fill="#e8892f">' + marigoldRow() + '</g><g transform="translate(180,18)"><path d="M0 0 v18" stroke="#c4a05a" stroke-width="1.2"/><ellipse cx="0" cy="28" rx="16" ry="6" fill="#e6c36e"/><path d="M-12 28  -6 16h12l6 12z" fill="#f6e3ad" stroke="#a07838" stroke-width=".7"/><path d="M0 8c3 4 3 6 0 8-3-2-3-4 0-8z" fill="#f0a13a"/></g></svg>';
-
-    document.getElementById("thanksStill").innerHTML = '<img src="assets/couple-scene.png?v=8" alt="">';
   }
 
   function marigoldRow() {
@@ -734,7 +757,7 @@
   mountArt();
   mountOrnaments();
   fillCopy();
-  renderEvents();
+  if (document.getElementById("timeline")) renderEvents();
   buildDots();
   spawnPetals();
   tick();

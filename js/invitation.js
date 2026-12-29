@@ -18,6 +18,8 @@
   let soundTouched = false;
   let audioCtx = null;
   let master = null;
+  let song = null;
+  const SONG_START = 0;
   const timers = [];
 
   document.title = INVITE.bride + " & " + INVITE.groom + " · Wedding Invitation";
@@ -284,42 +286,55 @@
   function setMuted(next) {
     muted = next;
     if (!muted) ensureAudio();
-    else if (master && audioCtx) {
-      master.gain.cancelScheduledValues(audioCtx.currentTime);
-      master.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.25);
-    }
+    else if (song) song.pause();
     soundBtn.classList.toggle("is-muted", muted);
     soundBtn.setAttribute("aria-pressed", String(muted));
     soundBtn.setAttribute("aria-label", muted ? "Play sound" : "Mute sound");
   }
 
   function ensureAudio() {
+    if (!song) {
+      song = new Audio("assets/whatsapp-audio-2026-12-29-at-23351-pm_iupirBn9.mp3?v=1");
+      song.id = "inviteSong";
+      song.preload = "auto";
+      song.hidden = true;
+      document.body.appendChild(song);
+      song.addEventListener("ended", () => {
+        if (muted) return;
+        song.currentTime = SONG_START;
+        song.play().catch(() => {});
+      });
+    }
+    const begin = () => {
+      const playNow = () => {
+        if (!muted) song.play().catch(() => {});
+      };
+      if (song.currentTime < SONG_START) {
+        const onSeek = () => {
+          song.removeEventListener("seeked", onSeek);
+          playNow();
+        };
+        song.addEventListener("seeked", onSeek);
+        song.currentTime = SONG_START;
+      } else {
+        playNow();
+      }
+    };
+    if (song.readyState >= 1) begin();
+    else song.addEventListener("loadedmetadata", begin, { once: true });
+    ensureChime();
+  }
+
+  function ensureChime() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     if (!audioCtx) {
       audioCtx = new AC();
       master = audioCtx.createGain();
-      master.gain.value = 0;
+      master.gain.value = 0.9;
       master.connect(audioCtx.destination);
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 720;
-      filter.connect(master);
-      [[98, "sine", 0.05, 0], [196, "sawtooth", 0.018, -5], [197, "sawtooth", 0.014, 6], [294, "triangle", 0.016, 1]].forEach((spec) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = spec[1];
-        osc.frequency.value = spec[0];
-        osc.detune.value = spec[3];
-        gain.gain.value = spec[2];
-        osc.connect(gain);
-        gain.connect(filter);
-        osc.start();
-      });
     }
     if (audioCtx.state === "suspended") audioCtx.resume();
-    master.gain.cancelScheduledValues(audioCtx.currentTime);
-    master.gain.linearRampToValueAtTime(muted ? 0 : 0.85, audioCtx.currentTime + 1);
   }
 
   function chime() {

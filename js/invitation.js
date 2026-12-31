@@ -130,6 +130,11 @@
     }
     text("letterVenue", INVITE.venueName || "");
     text("letterAddress", INVITE.venueAddress || "");
+    const letterMap = document.getElementById("letterMap");
+    if (letterMap) {
+      const query = INVITE.mapsQuery || [INVITE.venueName, INVITE.venueAddress].filter(Boolean).join(", ");
+      letterMap.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
     text("dateNum", String(start.d));
     text("dateMonth", monthName(start.mo) + " " + start.y);
     text("dateLine", INVITE.dateLine || dateSubtitle());

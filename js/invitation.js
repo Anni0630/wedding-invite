@@ -34,10 +34,12 @@
     if (reduce) {
       unlock();
       meet();
+      later(goToTitle, 800);
       return;
     }
     later(meet, 2300);
     later(unlock, 4450);
+    later(goToTitle, 4900);
   }
 
   function meet() {
@@ -49,6 +51,13 @@
 
   function unlock() {
     stage.classList.add("unlocked");
+  }
+
+  function goToTitle() {
+    if (!opened) return;
+    if (!stage.classList.contains("unlocked")) unlock();
+    if (story.scrollTop > 28) return;
+    scrollToScene(1);
   }
 
   function advance(dir) {

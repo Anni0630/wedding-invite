@@ -461,7 +461,7 @@ button, a { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 
-.stage.unlocked:not(.scrolled) .scroll-hint { opacity: 1; transition: opacity 0.8s ease 0.2s; }
+.stage.unlocked:not(.scrolled) .scroll-hint { opacity: 0; }
 .stage.scrolled .scroll-hint { opacity: 0; }
 
 .scroll-hint i {

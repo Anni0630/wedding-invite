@@ -11,7 +11,7 @@ const INVITE = {
   brideHome: "",
   grandparents: "",
   solicit:
-    "We cordially invite your esteemed gracious presence, with family and friends, on the auspicious occasion of the wedding ceremony of our younger daughter",
+    "As love brings two hearts together and traditions unite two families, we joyfully invite you to join us in celebrating this cherished milestone. Your presence, warm wishes and blessings will add happiness and meaning to this beautiful occasion.",
 
   groomParents: "Smt. P. Manorama & Sri R. Kantharaj",
   groomHome: "",

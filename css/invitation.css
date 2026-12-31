@@ -692,7 +692,8 @@ button, a { font: inherit; color: inherit; }
 .letter .grand[hidden] { display: none; }
 .letter .solicit {
   margin-top: 8px;
-  max-width: 32ch;
+  width: 100%;
+  max-width: none;
   font-size: clamp(13px, 3.4cqi, 16.5px);
   line-height: 1.32;
 }
